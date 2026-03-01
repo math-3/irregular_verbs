@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不規則変化動詞マスターガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .pattern-badge {
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .aaa { background-color: #fee2e2; color: #dc2626; }
+        .aab { background-color: #ffedd5; color: #ea580c; }
+        .aba { background-color: #fef9c3; color: #ca8a04; }
+        .abb { background-color: #dcfce7; color: #16a34a; }
+        .abc { background-color: #dbeafe; color: #2563eb; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">不規則変化動詞 完全リスト</h1>
+            <p class="text-slate-600">リストから抽出された全動詞を型別に学習しましょう</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-2">
+            <button onclick="showTab('all')" id="tab-all" class="px-4 py-2 rounded-t-lg font-bold transition-all bg-slate-800 text-white">すべて</button>
+            <button onclick="showTab('aaa')" id="tab-aaa" class="px-4 py-2 rounded-t-lg font-bold transition-all text-slate-600 hover:bg-slate-100">AAA型</button>
+            <button onclick="showTab('aab')" id="tab-aab" class="px-4 py-2 rounded-t-lg font-bold transition-all text-slate-600 hover:bg-slate-100">AAB型</button>
+            <button onclick="showTab('aba')" id="tab-aba" class="px-4 py-2 rounded-t-lg font-bold transition-all text-slate-600 hover:bg-slate-100">ABA型</button>
+            <button onclick="showTab('abb')" id="tab-abb" class="px-4 py-2 rounded-t-lg font-bold transition-all text-slate-600 hover:bg-slate-100">ABB型</button>
+            <button onclick="showTab('abc')" id="tab-abc" class="px-4 py-2 rounded-t-lg font-bold transition-all text-slate-600 hover:bg-slate-100">ABC型</button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content">
+            <!-- AAA Section -->
+            <section id="sec-aaa" class="tab-content active mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="text-2xl font-bold text-slate-700">AAA型 <span class="text-sm font-normal text-slate-500">（すべて同じ形）</span></h2>
+                    <span class="pattern-badge aaa">AAA</span>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+                                <th class="p-4">No.</th>
+                                <th class="p-4">単語</th>
+                                <th class="p-4">変化 (現在 - 過去 - 過去分詞)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-aaa"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- AAB Section -->
+            <section id="sec-aab" class="tab-content active mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="text-2xl font-bold text-slate-700">AAB型 <span class="text-sm font-normal text-slate-500">（現在と過去が同じ）</span></h2>
+                    <span class="pattern-badge aab">AAB</span>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+                                <th class="p-4">No.</th>
+                                <th class="p-4">単語</th>
+                                <th class="p-4">変化 (現在 - 過去 - 過去分詞)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-aab"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ABA Section -->
+            <section id="sec-aba" class="tab-content active mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="text-2xl font-bold text-slate-700">ABA型 <span class="text-sm font-normal text-slate-500">（現在と過去分詞が同じ）</span></h2>
+                    <span class="pattern-badge aba">ABA</span>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+                                <th class="p-4">No.</th>
+                                <th class="p-4">単語</th>
+                                <th class="p-4">変化 (現在 - 過去 - 過去分詞)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-aba"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ABB Section -->
+            <section id="sec-abb" class="tab-content active mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="text-2xl font-bold text-slate-700">ABB型 <span class="text-sm font-normal text-slate-500">（過去と過去分詞が同じ）</span></h2>
+                    <span class="pattern-badge abb">ABB</span>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+                                <th class="p-4">No.</th>
+                                <th class="p-4">単語</th>
+                                <th class="p-4">変化 (現在 - 過去 - 過去分詞)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-abb"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ABC Section -->
+            <section id="sec-abc" class="tab-content active mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="text-2xl font-bold text-slate-700">ABC型 <span class="text-sm font-normal text-slate-500">（すべて異なる）</span></h2>
+                    <span class="pattern-badge abc">ABC</span>
+                </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
+                                <th class="p-4">No.</th>
+                                <th class="p-4">単語</th>
+                                <th class="p-4">変化 (現在 - 過去 - 過去分詞)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-abc"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <footer class="mt-12 py-8 border-t border-slate-200 text-center text-slate-500 text-sm">
+            <p>© 不規則変化動詞学習サイト - リスト精査版</p>
+        </footer>
+    </div>
+
+    <script>
+        const data = {
+            aaa: [
+                {no: "No.115", word: "spread", conj: "spread - spread - spread"},
+                {no: "No.482", word: "widespread", conj: "widespread - widespread - widespread"},
+                {no: "No.609", word: "quit", conj: "quit - quit - quit"},
+                {no: "No.631", word: "upset", conj: "upset - upset - upset"},
+                {no: "No.1824", word: "offset", conj: "offset - offset - offset"},
+                {no: "No.821", word: "wed", conj: "wed - wed - wed"},
+                {no: "No.831", word: "rid", conj: "rid - rid - rid"},
+                {no: "No.1007", word: "split", conj: "split - split - split"},
+                {no: "No.1215", word: "cast", conj: "cast - cast - cast"},
+                {no: "No.1008", word: "forecast", conj: "forecast - forecast - forecast"},
+                {no: "No.1011", word: "burst", conj: "burst - burst - burst"},
+                {no: "p489", word: "outburst", conj: "burst - burst - burst"},
+                {no: "No.1144", word: "output", conj: "output - output - output"},
+                {no: "No.1321", word: "shed", conj: "shed - shed - shed"},
+                {no: "No.1626", word: "knit", conj: "knit - knit - knit"},
+                {no: "No.1818", word: "bid", conj: "bid - bid - bid"},
+                {no: "No.1832", word: "thrust", conj: "thrust - thrust - thrust"}
+            ],
+            aab: [
+                {no: "No.522", word: "beat", conj: "beat - beat - beaten"}
+            ],
+            aba: [
+                {no: "No.506", word: "overcome", conj: "overcome - overcame - overcome"}
+            ],
+            abb: [
+                {no: "No.4", word: "mean", conj: "mean - meant - meant"},
+                {no: "No.26", word: "deal", conj: "deal - dealt - dealt"},
+                {no: "No.216", word: "feed", conj: "feed - fed - fed"},
+                {no: "No.217", word: "seek", conj: "seek - sought - sought"},
+                {no: "No.235", word: "wind", conj: "wind - wound - wound"},
+                {no: "No.304", word: "stick", conj: "stick - stuck - stuck"},
+                {no: "No.318", word: "strike", conj: "strike - struck - struck"},
+                {no: "No.530", word: "hang", conj: "hang - hung - hung"},
+                {no: "No.710", word: "lend", conj: "lend - lent - lent"},
+                {no: "No.930", word: "lean", conj: "lean - leant - leant"},
+                {no: "No.1024", word: "bend", conj: "bend - bent - bent"},
+                {no: "No.1030", word: "leap", conj: "leap - leapt - leapt"},
+                {no: "No.1105", word: "bind", conj: "bind - bound - bound"},
+                {no: "No.1126", word: "sweep", conj: "sweep - swept - swept"},
+                {no: "No.1127", word: "mislead", conj: "mislead - misled - misled"},
+                {no: "No.1212", word: "spin", conj: "spin - spun - spun"},
+                {no: "No.1222", word: "spill", conj: "spill - spilt - spilt"},
+                {no: "No.1312", word: "flee", conj: "flee - fled - fled"},
+                {no: "No.1317", word: "swing", conj: "swing - swung - swung"},
+                {no: "No.1623", word: "cling", conj: "cling - clung - clung"},
+                {no: "No.1625", word: "grind", conj: "grind - ground - ground"},
+                {no: "No.1710", word: "withstand", conj: "withstand - withstood - withstood"},
+                {no: "No.1808", word: "bleed", conj: "bleed - bled - bled"}
+            ],
+            abc: [
+                {no: "No.24", word: "bear", conj: "bear - bore - borne"},
+                {no: "No.112", word: "draw", conj: "draw - drew - drawn"},
+                {no: "No.232", word: "hide", conj: "hide - hid - hidden"},
+                {no: "No.410", word: "tear", conj: "tear - tore - torn"},
+                {no: "No.419", word: "bite", conj: "bite - bit - bitten"},
+                {no: "No.512", word: "freeze", conj: "freeze - froze - frozen"},
+                {no: "No.521", word: "arise", conj: "arise - arose - arisen"},
+                {no: "No.912", word: "shrink", conj: "shrink - shrank - shrunk"},
+                {no: "No.922", word: "underlie", conj: "underlie - underlay - underlain"},
+                {no: "No.937", word: "undergo", conj: "undergo - underwent - undergone"},
+                {no: "No.1013", word: "forbid", conj: "forbid - forbade - forbidden"},
+                {no: "No.1112", word: "undertake", conj: "undertake - undertook - undertaken"},
+                {no: "No.1230", word: "forgive", conj: "forgive - forgave - forbidden"},
+                {no: "No.1327", word: "strive", conj: "strive - strove - striven"},
+                {no: "No.1437", word: "weave", conj: "weave - wove - woven"},
+                {no: "No.1530", word: "swell", conj: "swell - swelled - swollen"},
+                {no: "No.1539", word: "awake", conj: "awake - awoke - awoken"},
+                {no: "No.1608", word: "overtake", conj: "overtake - overtook - overtaken"},
+                {no: "No.1817", word: "swear", conj: "swear - swore - sworn"},
+                {no: "No.1897", word: "wear", conj: "wear - wore - worn"}
+            ]
+        };
+
+        function renderList() {
+            Object.keys(data).forEach(key => {
+                const tbody = document.getElementById(`list-${key}`);
+                data[key].forEach(item => {
+                    const row = `
+                        <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                            <td class="p-4 text-slate-500 font-medium">${item.no}</td>
+                            <td class="p-4 font-bold text-slate-800">${item.word}</td>
+                            <td class="p-4 font-mono text-sm text-slate-600">${item.conj}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            });
+        }
+
+        function showTab(type) {
+            // Update Tab styles
+            document.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            document.getElementById(`tab-${type}`).classList.remove('text-slate-600', 'hover:bg-slate-100');
+            document.getElementById(`tab-${type}`).classList.add('bg-slate-800', 'text-white');
+
+            // Show sections
+            if (type === 'all') {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.add('active'));
+            } else {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.getElementById(`sec-${type}`).classList.add('active');
+            }
+        }
+
+        window.onload = renderList;
+    </script>
+</body>
+</html>
